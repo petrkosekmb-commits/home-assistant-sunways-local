@@ -2,13 +2,13 @@
 
 [English](README.md)
 
-Tato složka obsahuje sdílenou konfiguraci vestavěné integrace **Modbus** v Home Assistantu. Vychází z domácího zapojení Petra Koska a ze zálohy konfigurace z 21. října 2026.
+Tato složka obsahuje sdílenou konfiguraci vestavěné integrace **Modbus** v Home Assistantu.
 
 ## Zapojení
 
 `Sunways → RS485 → převodník RS485–USB (FTDI) → Home Assistant`
 
-Home Assistant původně běžel na Raspberry Pi; nyní běží jako virtuální stroj na Proxmoxu, kam je USB převodník předaný. Měnič se čte lokálně přes **Modbus RTU**, bez cloudového účtu.
+Měnič se čte lokálně přes **Modbus RTU**. Ve virtuálním stroji je nutné předat USB převodník hostovanému systému.
 
 Toto je samostatná YAML konfigurace Modbus. Nejde o implementaci síťové integrace Sunways Local v nadřazeném repozitáři.
 

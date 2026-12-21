@@ -2,13 +2,13 @@
 
 [Česky](README.cs.md)
 
-This folder shares a configuration for Home Assistant's built-in **Modbus** integration. It is based on Petr Kosek's home installation and a configuration backup dated 21 October 2026.
+This folder shares a configuration for Home Assistant's built-in **Modbus** integration.
 
 ## Connection
 
 `Sunways → RS485 → RS485–USB adapter (FTDI) → Home Assistant`
 
-Home Assistant originally ran on a Raspberry Pi. It now runs in a Proxmox virtual machine with the USB adapter passed through to that VM. Data is read locally using **Modbus RTU**, without a cloud account.
+Data is read locally using **Modbus RTU**. For a virtual machine, pass the USB adapter through to the guest.
 
 This is a separate Modbus YAML configuration. It is not the implementation of the network-based Sunways Local integration in the parent repository.
 

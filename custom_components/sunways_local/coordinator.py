@@ -24,7 +24,7 @@ class SunwaysLocalCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             hass,
             logger=_LOGGER,
             config_entry=entry,
-            name=f"Sunways Local {entry.title}",
+            name="Sunways Local",
             update_interval=timedelta(seconds=entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)),
         )
         self.inverter = inverter
@@ -35,6 +35,7 @@ class SunwaysLocalCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         try:
             async with asyncio.timeout(15):
                 raw = await self.inverter.read_runtime_data()
+            return normalize_runtime(raw, set(self.sensor_by_id))
         except (InverterError, TimeoutError, OSError, ValueError, TypeError) as err:
-            raise UpdateFailed(f"Sunways inverter unavailable or returned invalid data: {err}") from err
-        return normalize_runtime(raw, set(self.sensor_by_id))
+            # Device exceptions and entry titles may include the local host or serial.
+            raise UpdateFailed(f"Sunways inverter unavailable or invalid response ({type(err).__name__})") from None

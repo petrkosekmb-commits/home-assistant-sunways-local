@@ -26,7 +26,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: SunwaysLocalConfigEntry)
     try:
         inverter = await async_connect_inverter(dict(entry.data))
     except (InverterError, TimeoutError, OSError, ValueError, TypeError) as err:
-        raise ConfigEntryNotReady(f"Local Sunways inverter is not reachable: {err}") from err
+        raise ConfigEntryNotReady(f"Local Sunways inverter is not reachable ({type(err).__name__})") from None
     coordinator = SunwaysLocalCoordinator(hass, entry, inverter)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = SunwaysLocalRuntimeData(coordinator)
